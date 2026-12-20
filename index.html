@@ -479,6 +479,54 @@
   .seal-wrap .big-seal:not(.shaking){ animation:heartbeat 1.15s ease-in-out infinite; }
   .who-ar{ font-size:clamp(30px,5.4vw,58px); line-height:1.4; color:#fff8e6;
     text-shadow:0 4px 30px rgba(0,0,0,.85); }
+
+  /* ===== Flying-names winner reveal =====
+     All candidates' names fly here and there, a spotlight jumps between
+     them, names fly away one by one, and the last remaining name flies
+     into the centre and becomes the selected winner. */
+  #flyLayer{ position:absolute; inset:0; z-index:6; overflow:hidden;
+    pointer-events:none; display:none; }
+  #flyLayer.on{ display:block; }
+  .fly-vignette{ position:absolute; inset:0;
+    background:radial-gradient(ellipse 88% 76% at 50% 50%, transparent 42%, rgba(5,3,1,.62) 100%); }
+  .fly-beam{ position:absolute; left:50%; top:50%; width:145vmax; height:17vmax;
+    transform-origin:left center; opacity:.55;
+    background:linear-gradient(90deg, rgba(240,212,138,.22), rgba(240,212,138,.05) 55%, transparent 72%);
+    clip-path:polygon(0 43%, 100% 0, 100% 100%, 0 57%);
+    -webkit-mask-image:linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
+    mask-image:linear-gradient(180deg, transparent, #000 38%, #000 62%, transparent);
+    animation:beamSweep 6.5s ease-in-out infinite alternate; }
+  .fly-beam.b2{ opacity:.38; animation-duration:8.5s; animation-direction:alternate-reverse; }
+  .fly-ring{ position:absolute; left:50%; top:52%; width:min(560px,86vw); aspect-ratio:1;
+    translate:-50% -50%; border-radius:50%; border:2px solid rgba(240,212,138,.5);
+    box-shadow:0 0 44px rgba(217,164,65,.28), inset 0 0 44px rgba(217,164,65,.16);
+    animation:ringPulse 2.3s ease-out infinite; }
+  .fly-ring.r2{ animation-delay:1.15s; border-color:rgba(240,212,138,.3); }
+  .fly-name{ position:absolute; left:0; top:0; z-index:2; white-space:nowrap;
+    font-family:"Amiri",serif; font-weight:700; line-height:1.55; color:#fff8e6;
+    padding:.16em .8em; border-radius:999px;
+    background:linear-gradient(160deg, rgba(58,42,18,.92), rgba(24,15,5,.88));
+    border:1.5px solid rgba(217,164,65,.8);
+    box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 22px rgba(217,164,65,.22);
+    text-shadow:0 2px 12px rgba(0,0,0,.8);
+    will-change:transform,opacity; }
+  .fly-name.spot{ color:#241708; text-shadow:none; filter:none !important;
+    background:linear-gradient(160deg,#ffe9a8,#d9a441 70%,#b8862b);
+    border-color:#fff3d6;
+    box-shadow:0 0 0 4px rgba(240,212,138,.28), 0 0 54px rgba(240,212,138,.85), 0 18px 40px rgba(0,0,0,.55); }
+  .fly-spark{ position:absolute; z-index:3; color:#f0d48a; pointer-events:none;
+    text-shadow:0 0 14px rgba(217,164,65,.95); line-height:1; }
+  #slide.flying{ justify-content:space-between; padding-top:6vh; padding-bottom:6.5vh; }
+  .fly-head,.fly-foot{ position:relative; z-index:2; }
+  .fly-foot .who-ar{ animation:whoPulse 1.15s ease-in-out infinite; }
+  .fly-foot .prize{ margin-top:1.4vh; padding:6px 28px; font-size:clamp(19px,3vw,32px); }
+  .fly-foot .prize small{ font-size:clamp(15px,2vw,21px); }
+  @keyframes beamSweep{ from{ transform:translateY(-50%) rotate(-38deg); }
+    to{ transform:translateY(-50%) rotate(38deg); } }
+  @keyframes ringPulse{ 0%{ transform:scale(.55); opacity:.85; }
+    100%{ transform:scale(1.18); opacity:0; } }
+  @keyframes whoPulse{ 0%,100%{ transform:scale(1); opacity:.92; }
+    50%{ transform:scale(1.06); opacity:1; } }
   .crown{ font-size:clamp(44px,8vh,76px); line-height:1; color:#f0d48a; z-index:2;
     text-shadow:0 0 34px rgba(217,164,65,.9), 0 6px 22px rgba(0,0,0,.7);
     animation:crownDrop 1s cubic-bezier(.16,1.3,.3,1) both, crownBob 2.6s ease-in-out 1s infinite; }
@@ -510,6 +558,7 @@
   @media (prefers-reduced-motion: reduce){
     .rise,.burst,.sealed,.dots,.big-seal,.rays,.halo,.sparkle,.fin-name,.title-ar,.crown,#slide{ animation:none !important; }
     .flash{ display:none; } .bg{ transition:none; }
+    .fly-beam,.fly-ring,.fly-foot .who-ar{ animation:none !important; }
   }
   @media (max-height:540px){
     #slide{ padding:2.5vh 5vw; }
@@ -590,7 +639,7 @@
 
   <section class="winners-panel" aria-label="Winners slides">
     <h2>🏆 Winners · <span class="ar">الفائزون</span> — select 3 of the 16</h2>
-    <p>After the group draw and the programme, select the <strong>1st, 2nd and 3rd</strong> winners from the 16 candidates below. Then show <strong>only their reveal slides</strong> in full screen: title, then the sealed reveal of <strong>3rd place</strong>, <strong>2nd place</strong> and finally <strong>1st place</strong> — each with name, college and its named prize — ending on the podium with all three together.</p>
+    <p>After the group draw and the programme, select the <strong>1st, 2nd and 3rd</strong> winners from the 16 candidates below. Then show <strong>only their reveal slides</strong> in full screen: title, then <strong>3rd place</strong>, <strong>2nd place</strong> and finally <strong>1st place</strong> — each with name, college and its named prize — ending on the podium with all three together. <strong>The reveal itself is the show:</strong> press Reveal and <strong>all the candidates' names fly here and there across the screen</strong> while a spotlight jumps from name to name, names <strong>fly away one by one</strong>, and at last the <strong>one remaining name flies into the centre</strong> and becomes the selected winner — longest and grandest for 1st place. Press Reveal again during the flight to skip straight to the name.</p>
     <p class="win-status" id="winStatus" role="status"></p>
     <div class="win-grid" id="winnerCards"></div>
     <div class="ctl-row">
@@ -637,7 +686,7 @@
     </div>
     <div>
       <h2>4 · Reveal only theirs</h2>
-      <p>Press <strong>Show winners reveal only</strong>: 3rd → 2nd → 1st, with جائزة بافوتي الحاج ₹3,001, جائزة زين العلماء ₹5,001 and جائزة عيدروس مسليار ₹7,001, then the podium. <kbd>Space</kbd> reveals, <kbd>←</kbd> back, <kbd>R</kbd> restart, <kbd>Esc</kbd> Admin.</p>
+      <p>Press <strong>Show winners reveal only</strong>: 3rd → 2nd → 1st, with جائزة بافوتي الحاج ₹3,001, جائزة زين العلماء ₹5,001 and جائزة عيدروس مسليار ₹7,001, then the podium. On each Reveal, <strong>every candidate's name flies across the screen</strong>, the spotlight jumps between them, names fly away one by one, and the last remaining name flies into the centre as the winner. <kbd>Space</kbd> reveals, <kbd>←</kbd> back, <kbd>R</kbd> restart, <kbd>Esc</kbd> Admin.</p>
     </div>
   </section>
 </main>
@@ -664,6 +713,7 @@
   <div id="slide"></div>
   <div id="fsHint" role="status" hidden></div>
   <canvas id="confetti"></canvas>
+  <div id="flyLayer" aria-hidden="true"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
   <div id="wheelScreen" aria-label="Team draw wheel">
     <div class="ws-kicker">Sooq Ukaz · Group Draw</div>
@@ -1200,10 +1250,12 @@
   }
   function drumroll(dur){
     if (!soundOn || !audio()) return;
-    var t0 = actx.currentTime + 0.02, t = 0, gap = 0.16;
+    var t0 = actx.currentTime + 0.02, t = 0;
     while (t < dur){
-      drumHit(t0 + t, 0.12 + 0.3 * (t/dur));
-      t += gap; gap = Math.max(0.045, gap * 0.88);
+      var p = t / dur;
+      drumHit(t0 + t, 0.1 + 0.34 * p);
+      /* Sparse heartbeat at first, frantic drumroll at the end. */
+      t += 0.24 - 0.195 * Math.pow(p, 1.6);
     }
     drumHit(t0 + dur + 0.03, 0.55);
   }
@@ -1255,6 +1307,309 @@
     rafId = parts.length ? requestAnimationFrame(tick) : (ctx.clearRect(0,0,canvas.width,canvas.height), null);
   }
 
+  /* ---------- Flying-names winner reveal ----------
+     Every candidate's name bursts out and flies here and there across
+     the screen. A spotlight jumps from name to name so nobody knows.
+     Then names fly away one by one until only a few remain — and at
+     last the one remaining name, the selected winner, flies into the
+     centre, grows huge and glowing, and becomes the reveal. Already
+     announced winners leave the flying pool, so it shrinks 16 -> 15
+     -> 14 as 3rd and 2nd place are revealed. */
+  var flyLayer = document.getElementById("flyLayer");
+  var flyState = null, flyFading = false;
+  function stopFlying(){
+    if (flyState){
+      cancelAnimationFrame(flyState.raf);
+      flyState.timers.forEach(clearTimeout);
+      flyState = null;
+    }
+    flyFading = false;
+    flyLayer.className = "";
+    flyLayer.style.opacity = "";
+    flyLayer.style.transition = "";
+    flyLayer.innerHTML = "";
+  }
+  function fadeFlying(){
+    if (!flyState){ stopFlying(); return; }
+    cancelAnimationFrame(flyState.raf);
+    flyState.timers.forEach(clearTimeout);
+    flyState = null;
+    flyFading = true;
+    flyLayer.style.transition = "opacity .45s ease";
+    flyLayer.style.opacity = "0";
+    setTimeout(stopFlying, 480);
+  }
+  function flyPop(){
+    if (!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(620 + Math.random() * 420, t);
+    o.frequency.exponentialRampToValueAtTime(190, t + 0.11);
+    g.gain.setValueAtTime(0.035, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.14);
+  }
+  function flyTick(p){
+    if (!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle";
+    o.frequency.value = 880 + 660 * p;
+    g.gain.setValueAtTime(0.028 + 0.03 * p, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.09);
+  }
+  function flyRise(durLeft){
+    if (!soundOn || !actx) return;
+    var t = actx.currentTime;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(320, t);
+    o.frequency.exponentialRampToValueAtTime(1180, t + Math.max(0.3, durLeft));
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.075, t + durLeft * 0.75);
+    g.gain.exponentialRampToValueAtTime(0.001, t + durLeft + 0.05);
+    o.connect(g).connect(actx.destination);
+    o.start(t); o.stop(t + durLeft + 0.1);
+  }
+  function shuffleCopy(arr){
+    var a = arr.slice();
+    for (var k = a.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1));
+      var tmp = a[k]; a[k] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function startFlyingNames(winnerCand, dur){
+    stopFlying();
+    if (!winnerCand || !winnerCand.name.trim() || reduced) return;
+    var announced = winners.filter(function(w, wi){
+      return wRevealed[wi] && w.cand && w.cand !== winnerCand;
+    }).map(function(w){ return w.cand; });
+    var pool = candidates.filter(function(c){
+      return c.name.trim() && announced.indexOf(c) < 0;
+    });
+    if (pool.indexOf(winnerCand) < 0) pool.push(winnerCand);
+    pool = shuffleCopy(pool);
+
+    var W = innerWidth, H = innerHeight;
+    var cx = W / 2, cy = H * 0.52;
+    var vf = Math.max(0.55, Math.min(1.15, Math.min(W, H) / 700));
+    var baseFont = Math.max(17, Math.min(33, W * 0.027));
+
+    flyLayer.innerHTML =
+      '<div class="fly-vignette"></div>'
+      + '<div class="fly-beam"></div><div class="fly-beam b2"></div>'
+      + '<div class="fly-ring"></div><div class="fly-ring r2"></div>';
+    flyLayer.className = "on";
+
+    var ELIM_START = 0.5, ELIM_END = 0.79, FINAL_START = 0.83, ARRIVE = 0.965;
+    var losers = shuffleCopy(pool.filter(function(c){ return c !== winnerCand; }));
+    var decoys = losers.slice(Math.max(0, losers.length - 2));
+    var ejectAt = {};
+    losers.forEach(function(c, i){
+      var di = decoys.indexOf(c);
+      ejectAt[candidates.indexOf(c)] = di > -1
+        ? FINAL_START + di * 0.035
+        : ELIM_START + (ELIM_END - ELIM_START) * (losers.length > 2 ? i / (losers.length - 3 || 1) : 0)
+            + (Math.random() * 0.012 - 0.006);
+    });
+
+    var items = pool.map(function(c, i){
+      var el = document.createElement("div");
+      el.className = "fly-name ar";
+      el.dir = "auto";
+      el.textContent = c.name.trim();
+      var depth = 0.72 + Math.random() * 0.55;
+      var font = baseFont * depth * (c.name.trim().length > 17 ? 0.82 : 1);
+      el.style.fontSize = font.toFixed(1) + "px";
+      if (depth < 0.88) el.style.filter = "blur(0.7px)";
+      flyLayer.appendChild(el);
+      var ang = Math.random() * Math.PI * 2;
+      var speed = (175 + Math.random() * 185) * vf;
+      return {
+        cand:c, el:el, winner:c === winnerCand,
+        x:cx + (Math.random() - 0.5) * 70, y:cy + (Math.random() - 0.5) * 70,
+        vx:Math.cos(ang) * speed, vy:Math.sin(ang) * speed,
+        speed:speed, depth:depth, font:font,
+        w:el.offsetWidth || 140, h:el.offsetHeight || 44,
+        baseRot:(Math.random() - 0.5) * 22, rot:0,
+        orbit:Math.random() < 0.5 ? -1 : 1,
+        phase:Math.random() * Math.PI * 2,
+        delay:i * 0.04, state:"fly", ejectP:0, alpha:0.8 + depth * 0.18,
+        curScale:0.3, spot:false, finalFrom:null
+      };
+    });
+    var win = items.filter(function(it){ return it.winner; })[0];
+    var winName = winnerCand.name.trim();
+    var winTargetFont = Math.min(
+      winName.length > 18 ? Math.max(38, Math.min(86, W * 0.068))
+                          : Math.max(50, Math.min(122, W * 0.095)),
+      (W * 0.92) / Math.max(4, winName.length * 0.42));
+
+    var st = { raf:0, timers:[], start:performance.now(), last:performance.now(),
+               sim:0, nextSpot:0.55, spotItem:null };
+    flyState = st;
+    st.timers.push(setTimeout(function(){ flyRise(dur * (1 - FINAL_START)); },
+                              dur * FINAL_START * 1000));
+
+    function easeOutBack(x){
+      var c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+    function sparkleAt(x, y){
+      var s = document.createElement("div");
+      s.className = "fly-spark";
+      s.textContent = "✦";
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.fontSize = (16 + Math.random() * 20) + "px";
+      flyLayer.appendChild(s);
+      if (s.animate){
+        var a = s.animate([
+          { transform:"translate(-50%,-50%) scale(.4) rotate(0deg)", opacity:1 },
+          { transform:"translate(-50%,-130%) scale(1.5) rotate(120deg)", opacity:0 }
+        ], { duration:620, easing:"ease-out" });
+        a.onfinish = function(){ s.remove(); };
+      } else setTimeout(function(){ s.remove(); }, 620);
+    }
+
+    function step(elapsed, dt){
+      var p = Math.min(1, elapsed / dur);
+      W = innerWidth; H = innerHeight; cx = W / 2; cy = H * 0.52;
+
+      /* Spotlight jumps from name to name — faster, then slower. */
+      if (elapsed >= st.nextSpot && p < ARRIVE){
+        var alive = items.filter(function(it){ return it.state === "fly"; });
+        if (alive.length){
+          var pick = p >= FINAL_START ? win
+            : alive[Math.floor(Math.random() * alive.length)];
+          if (alive.length > 1 && pick === st.spotItem && p < FINAL_START)
+            pick = alive[(alive.indexOf(pick) + 1) % alive.length];
+          items.forEach(function(it){ it.spot = it === pick; });
+          st.spotItem = pick;
+          if (elapsed > 0.7) flyTick(p);
+        }
+        var gap = p < ELIM_START ? 0.36 - 0.2 * (p / ELIM_START)
+                : p < FINAL_START ? 0.16 + 0.22 * ((p - ELIM_START) / (FINAL_START - ELIM_START))
+                : 0.5;
+        st.nextSpot = elapsed + gap;
+      }
+
+      items.forEach(function(it){
+        var spawnP = Math.max(0, Math.min(1, (elapsed - it.delay) / 0.55));
+        if (it.state === "gone"){ it.el.style.display = "none"; return; }
+
+        if (!it.winner && it.state === "fly"
+            && p >= (ejectAt[candidates.indexOf(it.cand)] || 2)){
+          it.state = "eject";
+          it.spot = false;
+          var dx0 = it.x - cx, dy0 = it.y - cy;
+          var d0 = Math.hypot(dx0, dy0) || 1;
+          var boost = (950 + Math.random() * 650) * vf;
+          it.vx = dx0 / d0 * boost; it.vy = dy0 / d0 * boost - 120 * vf;
+          sparkleAt(it.x, it.y);
+          flyPop();
+        }
+
+        if (it.winner && p >= FINAL_START){
+          if (!it.finalFrom)
+            it.finalFrom = { x:it.x, y:it.y, font:it.font, rot:it.rot };
+          var fp = Math.max(0, Math.min(1, (p - FINAL_START) / (ARRIVE - FINAL_START)));
+          var fe = fp * fp * (3 - 2 * fp);
+          it.x = it.finalFrom.x + (cx - it.finalFrom.x) * fe;
+          it.y = it.finalFrom.y + (cy - it.finalFrom.y) * fe
+               - Math.sin(fe * Math.PI) * H * 0.07;
+          it.rot = it.finalFrom.rot * (1 - fe);
+          var fnt = it.finalFrom.font + (winTargetFont - it.finalFrom.font) * fe;
+          it.el.style.fontSize = fnt.toFixed(1) + "px";
+          /* The chip melts away fast, leaving only the glowing name. */
+          var chipFade = Math.pow(1 - Math.min(1, fe * 1.7), 2);
+          it.el.style.padding = (0.16 * chipFade).toFixed(3) + "em "
+            + (0.8 * chipFade).toFixed(3) + "em";
+          it.el.style.background = "linear-gradient(160deg, rgba(58,42,18,"
+            + (0.92 * chipFade).toFixed(3) + "), rgba(24,15,5,"
+            + (0.88 * chipFade).toFixed(3) + "))";
+          it.el.style.borderColor = "rgba(240,212,138," + (0.8 * chipFade).toFixed(3) + ")";
+          it.el.style.color = fe > 0.55 ? "#ffe9a8" : "#fff8e6";
+          it.el.style.textShadow = "0 0 " + (14 + 46 * fe).toFixed(0)
+            + "px rgba(240,212,138," + (0.35 + 0.6 * fe).toFixed(2) + "), 0 4px 30px rgba(0,0,0,.85)";
+          it.el.style.boxShadow = "0 0 " + (22 + 80 * fe).toFixed(0)
+            + "px rgba(217,164,65," + (0.22 + 0.5 * fe).toFixed(2) + ")";
+          it.spot = fp < 0.35;
+          it.curScale = 1 + Math.sin(Math.min(1, fp) * Math.PI) * 0.06;
+          it.el.style.opacity = "1";
+          it.el.style.transform = "translate(" + it.x.toFixed(1) + "px," + it.y.toFixed(1)
+            + "px) translate(-50%,-50%) rotate(" + it.rot.toFixed(2)
+            + "deg) scale(" + it.curScale.toFixed(3) + ")";
+          return;
+        }
+
+        if (it.state === "eject"){
+          it.vy += 260 * vf * dt;
+          it.x += it.vx * dt; it.y += it.vy * dt;
+          it.rot += it.orbit * 300 * dt;
+          it.ejectP += dt / 0.5;
+          if (it.ejectP >= 1 || it.x < -260 || it.x > W + 260
+              || it.y < -200 || it.y > H + 200){ it.state = "gone"; }
+        } else {
+          /* Swirl around the centre, wander, bounce off the edges. */
+          var dx = it.x - cx, dy = it.y - cy;
+          var dist = Math.hypot(dx, dy) || 1;
+          it.vx += (-dy / dist) * it.orbit * 95 * vf * dt;
+          it.vy += (dx / dist) * it.orbit * 95 * vf * dt;
+          it.vx += Math.sin(elapsed * 1.7 + it.phase) * 130 * vf * dt;
+          it.vy += Math.cos(elapsed * 1.45 + it.phase * 1.3) * 130 * vf * dt;
+          var maxR = Math.min(W, H) * 0.46;
+          if (dist > maxR){
+            it.vx -= dx / dist * 320 * vf * dt;
+            it.vy -= dy / dist * 320 * vf * dt;
+          } else if (dist < 95){
+            it.vx += dx / dist * 200 * vf * dt;
+            it.vy += dy / dist * 200 * vf * dt;
+          }
+          var target = it.speed * (1 + 0.55 * Math.sin(p * Math.PI))
+                     * (p >= ELIM_START ? 1.18 : 1);
+          var cur = Math.hypot(it.vx, it.vy) || 1;
+          it.vx = it.vx / cur * target; it.vy = it.vy / cur * target;
+          it.x += it.vx * dt; it.y += it.vy * dt;
+          var hw = it.w * it.depth / 2 + 14, hh = it.h * it.depth / 2 + 12;
+          if (it.x < hw){ it.x = hw; it.vx = Math.abs(it.vx); }
+          if (it.x > W - hw){ it.x = W - hw; it.vx = -Math.abs(it.vx); }
+          if (it.y < hh + 34){ it.y = hh + 34; it.vy = Math.abs(it.vy); }
+          if (it.y > H - hh - 30){ it.y = H - hh - 30; it.vy = -Math.abs(it.vy); }
+          it.rot = it.baseRot + Math.sin(elapsed * 1.25 + it.phase) * 9;
+        }
+
+        var scaleTarget = it.depth * (it.spot ? 1.24 : 1)
+                        * (spawnP < 1 ? Math.max(0.05, easeOutBack(spawnP)) : 1);
+        it.curScale += (scaleTarget - it.curScale) * Math.min(1, dt * 14);
+        var op = it.alpha * Math.min(1, spawnP * 2.2);
+        if (it.state === "eject") op *= Math.max(0, 1 - it.ejectP);
+        it.el.classList.toggle("spot", !!it.spot && it.state === "fly");
+        it.el.style.opacity = op.toFixed(3);
+        it.el.style.transform = "translate(" + it.x.toFixed(1) + "px," + it.y.toFixed(1)
+          + "px) translate(-50%,-50%) rotate(" + it.rot.toFixed(2)
+          + "deg) scale(" + it.curScale.toFixed(3) + ")";
+      });
+    }
+    function frame(now){
+      if (flyState !== st) return;
+      /* Sub-step the physics so the flight stays in sync with the
+         reveal timeline even if frames drop or the tab stutters. */
+      var total = Math.min(1.2, Math.max(0.001, (now - st.last) / 1000));
+      st.last = now;
+      var steps = Math.max(1, Math.ceil(total / 0.033));
+      var chunk = total / steps;
+      for (var sIdx = 0; sIdx < steps; sIdx++){
+        st.sim += chunk;
+        step(st.sim, chunk);
+      }
+      if (st.sim < dur) st.raf = requestAnimationFrame(frame);
+    }
+    st.raf = requestAnimationFrame(frame);
+  }
+
   /* ---------- Presentation state ----------
      slides: 0 title · 1 suspense · 2..17 candidates · 18 all 16 ·
              19 teams A–D · 20 closing */
@@ -1291,6 +1646,7 @@
   }
 
   function render(){
+    if (!revealing && !flyFading) stopFlying();
     if (winnersMode){ renderWinners(); return; }
     slideEl.className = "";
     bg.className = "bg" + ((slide===0||slide===LAST_SLIDE) ? " zoom" : " dim");
@@ -1375,7 +1731,7 @@
       + esc(w.prize.trim()) + '</div>';
   }
   function renderWinners(){
-    slideEl.className = revealing ? "suspense" : "";
+    slideEl.className = revealing ? "suspense flying" : "";
     bg.className = "bg" + ((wSlide===0||wSlide===5) ? " zoom" : " dim");
     var starSpans = starsEl.children;
     for (var s=0;s<N;s++){
@@ -1395,7 +1751,16 @@
         ["بقي اسمان فقط… من التالي؟", "Only two names remain — who is next?"],
         ["أول اسم سيُعلن الليلة…", "The first name to be announced"]
       ];
-      if (!wRevealed[idx]){
+      if (!wRevealed[idx] && revealing){
+        /* The flying-names show: place at the top, hearts beating at
+           the bottom, every candidate's name flying in between. */
+        h = '<div class="fly-head"><div class="place-ar ar rise">' + PLACE_AR[idx] + '</div>'
+          + '<div class="place-en rise rise1">' + PLACE_EN[idx] + '</div></div>'
+          + '<div class="fly-foot"><div class="who-ar ar">من هو؟</div>'
+          + '<div class="hook-ar ar" style="font-size:clamp(19px,3.2vw,32px)">' + HOOKS[idx][0] + '</div>'
+          + '<div class="hook-en">' + HOOKS[idx][1] + '</div>'
+          + prizePill(w) + '</div>';
+      } else if (!wRevealed[idx]){
         h = '<div class="place-ar ar rise">' + PLACE_AR[idx] + '</div>'
           + '<div class="place-en rise rise1">' + PLACE_EN[idx] + '</div>'
           + '<div class="seal-wrap rise rise2"><div class="halo h1"></div><div class="halo h2"></div>'
@@ -1451,8 +1816,9 @@
       "Now: " + labels[wSlide] + "  ·  " + wRevealed.filter(Boolean).length + "/3 winners revealed";
     var jr = document.getElementById("jumpRow");
     if (jr) for (var q=0;q<jr.children.length;q++) jr.children[q].className = "";
-    document.getElementById("scNext").textContent =
-      (wSlide>=1 && wSlide<=3 && !wRevealed[W_ORDER[wSlide-1]]) ? "✦ Reveal winner" : "Next →";
+    document.getElementById("scNext").textContent = revealing
+      ? "⏭ Skip to name"
+      : (wSlide>=1 && wSlide<=3 && !wRevealed[W_ORDER[wSlide-1]]) ? "✦ Reveal winner" : "Next →";
     document.getElementById("scWinners").textContent = "✦ Candidates";
     /* Winners reveal only: no Groups / Candidates exits on this screen. */
     document.getElementById("scTeams").style.display = "none";
@@ -1476,6 +1842,8 @@
     if (winnersMode){
       var idx = W_ORDER[wSlide-1];
       wRevealed[idx] = true;
+      /* The flown-in name fades over the revealed name — one motion. */
+      fadeFlying();
       render(); fanfare(); burstConfetti(idx === 0);
       if (idx === 0) setTimeout(function(){ burstConfetti(true); }, 650);
       return;
@@ -1487,13 +1855,16 @@
     if (revealing){ finishReveal(); return; }
     revealing = true; render();
     drumroll(dur);
+    if (winnersMode && wSlide >= 1 && wSlide <= 3)
+      startFlyingNames(winners[W_ORDER[wSlide-1]].cand, dur);
     revealTimer = setTimeout(finishReveal, dur*1000 + 60);
   }
   function next(){
     if (winnersMode){
       if (wSlide >= 1 && wSlide <= 3 && !wRevealed[W_ORDER[wSlide-1]]){
         var place = W_ORDER[wSlide-1];
-        doReveal(reduced ? 0.15 : place === 0 ? 2.9 : place === 1 ? 2.2 : 1.8);
+        /* Flying-names show — longer and grander for higher places. */
+        doReveal(reduced ? 0.15 : place === 0 ? 8.2 : place === 1 ? 6.6 : 5.6);
         return;
       }
       if (wSlide < 5){
@@ -1575,6 +1946,8 @@
     })(0);
   }
   function exitPresent(){
+    if (revealing){ clearTimeout(revealTimer); revealing = false; }
+    stopFlying();
     document.body.dataset.wheel = "off";
     document.body.dataset.mode = "admin";
     document.getElementById("tabAdmin").setAttribute("aria-selected", "true");
